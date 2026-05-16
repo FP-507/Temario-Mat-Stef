@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temario de Inecuaciones · 12.° Bachillerato</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e17;
+    --card: #1a1830;
+    --border: #2d2b4e;
+    --text: #fffffe;
+    --muted: #6b698a;
+    --accent1: #f7c59f;
+    --accent2: #a7c5f2;
+    --accent3: #c8b5f5;
+    --green: #7de8a0;
+    --red: #f87171;
+    --yellow: #fde68a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #1a1830 0%, #0f0e17 100%);
+    border-bottom: 2px solid var(--border);
+    padding: 28px 20px 20px;
+  }
+  header .inner { max-width: 900px; margin: 0 auto; }
+  header .sub {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 6vw, 44px);
+    font-weight: 400; letter-spacing: -1px;
+  }
+  header h1 span { color: var(--accent1); font-style: italic; }
+  header p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+  /* ── Main Layout ── */
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* ── Section Nav ── */
+  .sec-nav {
+    display: flex; gap: 8px; overflow-x: auto;
+    padding-bottom: 8px; margin-bottom: 24px;
+    scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  }
+  .sec-btn {
+    padding: 8px 16px; border-radius: 10px; border: 2px solid var(--border);
+    background: transparent; color: var(--muted);
+    cursor: pointer; font-family: 'Outfit', sans-serif;
+    font-size: 13px; font-weight: 700; white-space: nowrap;
+    transition: all .25s; flex-shrink: 0;
+  }
+  .sec-btn.active, .sec-btn:hover { color: #fff; }
+
+  /* ── Section header ── */
+  .sec-header {
+    border-radius: 14px; padding: 16px 22px; margin-bottom: 20px;
+  }
+  .sec-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; font-weight: 400;
+  }
+
+  /* ── Inner Tabs ── */
+  .tab-bar { display: flex; gap: 6px; margin-bottom: 22px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 7px 20px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: transparent; color: var(--muted);
+    cursor: pointer; font-family: 'Outfit', sans-serif;
+    font-size: 13px; font-weight: 600; transition: all .2s;
+  }
+  .tab-btn.active { color: #fff; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px; margin-bottom: 18px;
+  }
+  .card h3 {
+    font-family: 'DM Serif Display', serif; font-size: 18px;
+    font-weight: 400; margin-bottom: 10px;
+  }
+  .card h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .card p { color: #ccc; font-size: 15px; line-height: 1.8; }
+
+  /* ── Theory Symbols ── */
+  .sym-grid { display: grid; gap: 8px; }
+  .sym-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 9px 14px; background: #221f3a; border-radius: 9px;
+  }
+  .sym-key {
+    font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 500;
+    min-width: 110px;
+  }
+  .sym-val { color: #ccc; font-size: 14px; }
+
+  /* ── Rule box ── */
+  .rule-box {
+    background: #2d1a00; border: 2px solid rgba(247,197,159,.35);
+    border-radius: 12px; padding: 16px; margin-bottom: 18px;
+  }
+  .rule-box p { color: var(--accent1); font-size: 14px; line-height: 1.8; }
+
+  /* ── Tips ── */
+  .tips-grid { display: grid; gap: 8px; }
+  .tip-row {
+    display: flex; gap: 10px; padding: 9px 14px;
+    background: #0d2016; border-radius: 9px;
+  }
+  .tip-num { color: var(--green); font-weight: 800; min-width: 22px; }
+  .tip-text { color: #ccc; font-size: 14px; line-height: 1.6; }
+
+  /* ── Problem box ── */
+  .problem-box {
+    padding: 12px 16px; background: #0f0e17; border-radius: 9px;
+    margin-bottom: 16px; font-family: 'DM Mono', monospace;
+    font-size: 15px; border-left: 3px solid currentColor;
+  }
+
+  /* ── Steps ── */
+  .steps { display: grid; gap: 8px; margin-bottom: 14px; }
+  .step {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 11px 14px; background: #221f3a; border-radius: 9px;
+  }
+  .step-num {
+    border-radius: 50%; width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: #000; flex-shrink: 0; margin-top: 2px;
+  }
+  .step-body { flex: 1; }
+  .step-label { color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+  .step-expr { font-family: 'DM Mono', monospace; font-size: 14px; line-height: 1.6; }
+  .step-note { color: var(--accent3); font-size: 12px; margin-top: 3px; font-style: italic; }
+
+  /* ── Answer box ── */
+  .answer-box {
+    padding: 11px 16px; background: #0d2016;
+    border: 1.5px solid rgba(125,232,160,.35); border-radius: 9px;
+  }
+  .answer-box .lbl { color: var(--green); font-weight: 700; font-size: 13px; }
+  .answer-box .val { font-family: 'DM Mono', monospace; font-size: 14px; }
+
+  /* ── Sign Table ── */
+  .sign-table-wrap { overflow-x: auto; margin-top: 14px; }
+  .sign-table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  .sign-table th {
+    padding: 7px 12px; background: #2d2b4e; color: var(--accent3);
+    font-weight: 700; border-bottom: 2px solid #3d3b5e; text-align: center;
+    font-family: 'Outfit', sans-serif;
+  }
+  .sign-table td {
+    padding: 7px 12px; text-align: center;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+  }
+  .sign-table tr:nth-child(even) td { background: #221f3a; }
+  .sign-table tr:nth-child(odd) td { background: #1a1830; }
+
+  /* ── Practice card ── */
+  .prac-card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 18px; margin-bottom: 14px;
+    transition: border-color .3s;
+  }
+  .prac-card.open { }
+  .prac-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  }
+  .prac-num { font-weight: 800; font-size: 13px; }
+  .prac-problem { font-family: 'DM Mono', monospace; font-size: 15px; margin-top: 4px; }
+  .reveal-btn {
+    padding: 7px 18px; border-radius: 7px;
+    border: 1.5px solid currentColor;
+    background: transparent; cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+    transition: background .2s; color: inherit;
+  }
+  .reveal-btn:hover { opacity: .85; }
+  .prac-body { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; }
+  .prac-body .lbl { color: var(--accent1); font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+
+  /* ── Hint strip ── */
+  .hint-strip {
+    background: #1a1500; border: 1.5px solid rgba(253,230,138,.25);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 22px;
+  }
+  .hint-strip p { color: var(--yellow); font-size: 14px; }
+
+  /* ── Map ── */
+  .map-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 12px; }
+  .map-card { padding: 12px 14px; border-radius: 10px; }
+  .map-card .lbl { font-weight: 800; font-size: 14px; margin-bottom: 5px; }
+  .map-card p { font-size: 12px; color: #aaa; line-height: 1.6; }
+  .map-wrap {
+    margin-top: 36px; padding: 22px; background: #1a1830;
+    border-radius: 14px; border: 1.5px dashed var(--border);
+  }
+  .map-wrap h3 {
+    font-family: 'DM Serif Display', serif; font-size: 18px;
+    font-weight: 400; color: var(--accent1); margin-bottom: 16px;
+  }
+
+  /* ── Hidden ── */
+  .hidden { display: none !important; }
+
+  /* ── Tab panels ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── Footer ── */
+  footer { text-align: center; padding: 16px; color: var(--muted); font-size: 12px; }
+
+  /* ── Number line SVG ── */
+  .nline-wrap { margin-top: 12px; }
+
+  /* ── Responsive ── */
+  @media (max-width: 500px) {
+    .prac-top { flex-direction: column; }
+    .reveal-btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <p class="sub">12.° Bachillerato · Prof. Cecilia Daniels</p>
+    <h1>📚 Temario de <span>Inecuaciones</span></h1>
+    <p>Guía completa con teoría, ejemplos resueltos, tips y práctica</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Section Nav -->
+  <div class="sec-nav" id="secNav"></div>
+
+  <!-- Section header -->
+  <div class="sec-header" id="secHeader">
+    <h2 id="secTitle"></h2>
+  </div>
+
+  <!-- Inner tab bar -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="teoria" onclick="switchTab('teoria',this)">📖 Teoría</button>
+    <button class="tab-btn" data-tab="ejemplos" onclick="switchTab('ejemplos',this)">✏️ Ejemplos</button>
+    <button class="tab-btn" data-tab="practica" onclick="switchTab('practica',this)">🏋️ Práctica</button>
+  </div>
+
+  <!-- Panels -->
+  <div id="panel-teoria" class="tab-panel active"></div>
+  <div id="panel-ejemplos" class="tab-panel"></div>
+  <div id="panel-practica" class="tab-panel"></div>
+
+  <!-- Map -->
+  <div class="map-wrap">
+    <h3>🗺️ Mapa general de inecuaciones</h3>
+    <div class="map-grid">
+      <div class="map-card" style="background:rgba(167,197,242,.1);border:1px solid rgba(167,197,242,.3)">
+        <div class="lbl" style="color:#a7c5f2">Lineal</div>
+        <p>Despeja x. Vigila el cambio de signo al dividir por un número negativo.</p>
+      </div>
+      <div class="map-card" style="background:rgba(200,181,245,.1);border:1px solid rgba(200,181,245,.3)">
+        <div class="lbl" style="color:#c8b5f5">Cuadrática</div>
+        <p>Raíces + tabla de signos. Parábola ↑ positiva fuera de las raíces.</p>
+      </div>
+      <div class="map-card" style="background:rgba(247,197,159,.1);border:1px solid rgba(247,197,159,.3)">
+        <div class="lbl" style="color:#f7c59f">Racional</div>
+        <p>Todo al mismo lado. El denominador ≠ 0 siempre, sin excepciones.</p>
+      </div>
+      <div class="map-card" style="background:rgba(125,232,160,.1);border:1px solid rgba(125,232,160,.3)">
+        <div class="lbl" style="color:#7de8a0">Valor absoluto</div>
+        <p>|·| &lt; k → sándwich. |·| &gt; k → unión de dos rayos separados.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>Matemáticas · 12.° Bachillerato en Ciencias · Prof. Cecilia Daniels</footer>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+const sections = [
+  {
+    id: "lineales", icon: "📐",
+    title: "Sección I: Inecuaciones Lineales",
+    color: "#a7c5f2",
+    theory: {
+      title: "¿Qué son las inecuaciones lineales?",
+      content: "Una inecuación lineal es una desigualdad donde la variable tiene exponente 1. En lugar de buscar un valor exacto (como en las ecuaciones), encontramos un conjunto de soluciones — un intervalo.",
+      symbols: [
+        { sym: "<", meaning: "Estrictamente menor que" },
+        { sym: ">", meaning: "Estrictamente mayor que" },
+        { sym: "≤", meaning: "Menor o igual que" },
+        { sym: "≥", meaning: "Mayor o igual que" },
+      ],
+      rule: "⚠️ REGLA DE ORO: Si multiplicas o divides ambos lados por un número NEGATIVO, el signo de la desigualdad se INVIERTE.",
+      tips: [
+        "Trata la inecuación como una ecuación, pero respeta la dirección del signo.",
+        "Al dividir/multiplicar por negativo: &lt; se convierte en &gt;, ≤ en ≥, etc.",
+        "Círculo ABIERTO (○) = el número NO está incluido (&lt; ó &gt;).",
+        "Círculo CERRADO (●) = el número SÍ está incluido (≤ ó ≥).",
+        "Intervalo abierto: usa paréntesis ( ); cerrado: usa corchetes [ ].",
+      ],
+    },
+    examples: [
+      {
+        title: "Ejercicio 1: Inecuación simple",
+        problem: "3(2x – 1) – 4 > 5x + 8",
+        steps: [
+          { label: "Distribuye el paréntesis", expr: "6x – 3 – 4 > 5x + 8", note: "3×2x=6x, 3×(–1)=–3" },
+          { label: "Simplifica el lado izquierdo", expr: "6x – 7 > 5x + 8", note: "–3 – 4 = –7" },
+          { label: "Resta 5x a ambos lados", expr: "x – 7 > 8", note: "6x – 5x = x" },
+          { label: "Suma 7 a ambos lados", expr: "x > 15", note: "Resultado final" },
+        ],
+        answer: "x > 15   →   Intervalo: (15, +∞)",
+      },
+      {
+        title: "Ejercicio 2: Inecuación doble",
+        problem: "–3 ≤ 2x + 5 < 11",
+        steps: [
+          { label: "Resta 5 en todos los miembros", expr: "–8 ≤ 2x < 6", note: "–3–5=–8 y 11–5=6" },
+          { label: "Divide todo entre 2", expr: "–4 ≤ x < 3", note: "–8÷2=–4 y 6÷2=3" },
+        ],
+        answer: "–4 ≤ x < 3   →   Intervalo: [–4, 3)",
+      },
+    ],
+    practice: [
+      {
+        problem: "2x + 3 > 7",
+        steps: [
+          { label: "Resta 3 a ambos lados", expr: "2x > 7 – 3", note: "" },
+          { label: "Simplifica", expr: "2x > 4", note: "" },
+          { label: "Divide entre 2 (positivo, signo no cambia)", expr: "x > 2", note: "2 es positivo ✓" },
+        ],
+        answer: "x > 2   →   (2, +∞)",
+      },
+      {
+        problem: "4 – x ≤ 1",
+        steps: [
+          { label: "Resta 4 a ambos lados", expr: "–x ≤ 1 – 4", note: "" },
+          { label: "Simplifica", expr: "–x ≤ –3", note: "" },
+          { label: "Multiplica por –1 (¡signo se invierte!)", expr: "x ≥ 3", note: "–1 es negativo → ≤ se convierte en ≥" },
+        ],
+        answer: "x ≥ 3   →   [3, +∞)",
+      },
+      {
+        problem: "–2 < 3x – 1 ≤ 8",
+        steps: [
+          { label: "Suma 1 en todos los miembros", expr: "–1 < 3x ≤ 9", note: "–2+1=–1 y 8+1=9" },
+          { label: "Divide todo entre 3", expr: "–1/3 < x ≤ 3", note: "–1÷3=–1/3 y 9÷3=3" },
+        ],
+        answer: "–1/3 < x ≤ 3   →   (–1/3, 3]",
+      },
+      {
+        problem: "5(x – 2) ≥ 3x + 4",
+        steps: [
+          { label: "Distribuye el 5", expr: "5x – 10 ≥ 3x + 4", note: "5×x=5x, 5×(–2)=–10" },
+          { label: "Resta 3x a ambos lados", expr: "2x – 10 ≥ 4", note: "5x – 3x = 2x" },
+          { label: "Suma 10 a ambos lados", expr: "2x ≥ 14", note: "" },
+          { label: "Divide entre 2", expr: "x ≥ 7", note: "2 es positivo ✓" },
+        ],
+        answer: "x ≥ 7   →   [7, +∞)",
+      },
+    ],
+  },
+  {
+    id: "cuadraticas", icon: "📈",
+    title: "Sección II: Inecuaciones Cuadráticas",
+    color: "#c8b5f5",
+    theory: {
+      title: "¿Cómo resolver inecuaciones cuadráticas?",
+      content: "Las inecuaciones cuadráticas tienen la forma ax² + bx + c > 0 (o con otro signo). El proceso usa una tabla de signos para analizar en qué intervalos se cumple la desigualdad.",
+      symbols: [],
+      rule: "📋 MÉTODO: 1) Igualar a 0 y encontrar raíces → 2) Dividir la recta en intervalos → 3) Tabla de signos → 4) Seleccionar intervalos que satisfacen la inecuación.",
+      tips: [
+        "Siempre factoriza o usa la fórmula cuadrática para encontrar las raíces.",
+        "Con coeficiente negativo en x², multiplica por –1 e INVIERTE el signo.",
+        "Si el signo es ≥ o ≤, los extremos (raíces) SÍ se incluyen.",
+        "La parábola hacia arriba (a&gt;0) es positiva fuera de las raíces.",
+        "La parábola hacia abajo (a&lt;0) es positiva entre las raíces.",
+      ],
+    },
+    examples: [
+      {
+        title: "Ejercicio 3: Inecuación cuadrática (&lt;)",
+        problem: "x² – x – 6 < 0",
+        steps: [
+          { label: "Factoriza igualando a cero", expr: "(x – 3)(x + 2) = 0", note: "Dos números que sumen –1 y multipliquen –6" },
+          { label: "Raíces (valores críticos)", expr: "x = 3   y   x = –2", note: "" },
+          { label: "Tabla: intervalo (–2, 3) da producto negativo ✓", expr: "(–)(+) = – ✓", note: "" },
+        ],
+        answer: "x ∈ (–2, 3)",
+        signTable: {
+          headers: ["Intervalo", "(x–3)", "(x+2)", "Producto", "¿Cumple &lt; 0?"],
+          rows: [
+            ["(–∞, –2)", "–", "–", "+", "❌"],
+            ["(–2, 3)", "–", "+", "–", "✅"],
+            ["(3, +∞)", "+", "+", "+", "❌"],
+          ],
+        },
+      },
+      {
+        title: "Ejercicio 4: Inecuación cuadrática (≥)",
+        problem: "2x² + 3x – 9 ≥ 0",
+        steps: [
+          { label: "Fórmula cuadrática: a=2, b=3, c=–9", expr: "Δ = 9 + 72 = 81 → √81 = 9", note: "Δ = b²– 4ac" },
+          { label: "Raíces", expr: "x₁ = (–3+9)/4 = 3/2   |   x₂ = (–3–9)/4 = –3", note: "x = (–b ± √Δ) / 2a" },
+          { label: "Parábola ↑ positiva fuera. Signo ≥ incluye extremos.", expr: "x ∈ (–∞, –3] ∪ [3/2, +∞)", note: "" },
+        ],
+        answer: "x ∈ (–∞, –3] ∪ [3/2, +∞)",
+        signTable: {
+          headers: ["Intervalo", "(2x–3)", "(x+3)", "Producto", "¿Cumple ≥ 0?"],
+          rows: [
+            ["(–∞, –3)", "–", "–", "+", "✅"],
+            ["(–3, 3/2)", "–", "+", "–", "❌"],
+            ["(3/2, +∞)", "+", "+", "+", "✅"],
+          ],
+        },
+      },
+    ],
+    practice: [
+      {
+        problem: "x² – 4 > 0",
+        steps: [
+          { label: "Factoriza: diferencia de cuadrados", expr: "(x – 2)(x + 2) = 0", note: "a²–b² = (a–b)(a+b)" },
+          { label: "Raíces", expr: "x = 2   y   x = –2", note: "" },
+          { label: "Tabla de signos (parábola ↑ → positiva fuera)", expr: "(–∞,–2): +❌  |  (–2,2): –❌  |  (2,+∞): +✅", note: "" },
+          { label: "Signo estricto (&gt;): extremos excluidos", expr: "x ∈ (–∞, –2) ∪ (2, +∞)", note: "" },
+        ],
+        answer: "x ∈ (–∞, –2) ∪ (2, +∞)",
+      },
+      {
+        problem: "x² – 5x + 6 ≤ 0",
+        steps: [
+          { label: "Factoriza", expr: "(x – 2)(x – 3) = 0", note: "Dos números que sumen –5 y multipliquen 6" },
+          { label: "Raíces", expr: "x = 2   y   x = 3", note: "" },
+          { label: "Tabla de signos", expr: "(–∞,2): +❌  |  (2,3): –✅  |  (3,+∞): +❌", note: "" },
+          { label: "Signo ≤ incluye extremos", expr: "x ∈ [2, 3]", note: "Corchetes cerrados" },
+        ],
+        answer: "x ∈ [2, 3]",
+      },
+      {
+        problem: "x² + 2x – 8 < 0",
+        steps: [
+          { label: "Factoriza", expr: "(x + 4)(x – 2) = 0", note: "Dos números que sumen 2 y multipliquen –8" },
+          { label: "Raíces", expr: "x = –4   y   x = 2", note: "" },
+          { label: "Tabla de signos", expr: "(–∞,–4): +❌  |  (–4,2): –✅  |  (2,+∞): +❌", note: "" },
+          { label: "Signo estricto (&lt;): extremos excluidos", expr: "x ∈ (–4, 2)", note: "" },
+        ],
+        answer: "x ∈ (–4, 2)",
+      },
+      {
+        problem: "3x² – x – 2 ≥ 0",
+        steps: [
+          { label: "Fórmula cuadrática: a=3, b=–1, c=–2", expr: "Δ = 1 + 24 = 25 → √25 = 5", note: "Δ = (–1)²– 4(3)(–2)" },
+          { label: "Raíces", expr: "x₁ = (1+5)/6 = 1   |   x₂ = (1–5)/6 = –2/3", note: "" },
+          { label: "Parábola ↑ → positiva fuera. Signo ≥ incluye extremos.", expr: "x ∈ (–∞, –2/3] ∪ [1, +∞)", note: "" },
+        ],
+        answer: "x ∈ (–∞, –2/3] ∪ [1, +∞)",
+      },
+    ],
+  },
+  {
+    id: "racionales", icon: "🔢",
+    title: "Sección III: Inecuaciones Racionales",
+    color: "#f7c59f",
+    theory: {
+      title: "¿Qué son las inecuaciones racionales?",
+      content: "Son inecuaciones donde la variable aparece en el denominador. El punto clave es que NUNCA podemos multiplicar directamente ambos lados por el denominador porque no sabemos su signo.",
+      symbols: [],
+      rule: "🚫 NUNCA multipliques por el denominador directamente. Siempre pasa todo al mismo lado y trabaja con una sola fracción.",
+      tips: [
+        "Pasa todo al mismo lado: f(x)/g(x) &gt; 0 (o &lt; 0).",
+        "El denominador nunca puede ser 0 → esos valores se EXCLUYEN siempre.",
+        "Si el signo es estricto (&gt; o &lt;), los ceros del numerador tampoco se incluyen.",
+        "Usa tabla de signos para numerador y denominador por separado.",
+        "El cociente es positivo cuando ambos tienen el mismo signo.",
+      ],
+    },
+    examples: [
+      {
+        title: "Ejercicio 5: Inecuación racional",
+        problem: "(x + 1) / (x – 2) > 3",
+        steps: [
+          { label: "Pasa todo al mismo lado", expr: "(x+1)/(x–2) – 3 > 0", note: "No multiplicar por (x–2)" },
+          { label: "Denominador común", expr: "[(x+1) – 3(x–2)] / (x–2) > 0", note: "3 = 3(x–2)/(x–2)" },
+          { label: "Simplifica el numerador", expr: "(–2x + 7) / (x – 2) > 0", note: "x+1–3x+6 = –2x+7" },
+          { label: "Valores críticos", expr: "Num=0: x=7/2   |   Den=0: x=2 (excluido)", note: "" },
+        ],
+        answer: "x ∈ (2, 7/2)",
+        signTable: {
+          headers: ["Intervalo", "(–2x+7)", "(x–2)", "Cociente", "¿Cumple &gt; 0?"],
+          rows: [
+            ["(–∞, 2)", "+", "–", "–", "❌"],
+            ["(2, 7/2)", "+", "+", "+", "✅"],
+            ["(7/2, +∞)", "–", "+", "–", "❌"],
+          ],
+        },
+      },
+    ],
+    practice: [
+      {
+        problem: "(x – 1) / (x + 3) < 0",
+        steps: [
+          { label: "Ya está en forma f(x)/g(x) &lt; 0", expr: "(x – 1) / (x + 3) < 0", note: "No hay que pasar nada" },
+          { label: "Valores críticos", expr: "Num=0: x=1   |   Den=0: x=–3 (excluido)", note: "" },
+          { label: "Tabla de signos", expr: "(–∞,–3): (+)/(–)=–❌  |  (–3,1): (–)/(+)=–✅  |  (1,+∞): (+)/(+)=+❌", note: "" },
+          { label: "Signo estricto: ni 1 ni –3 se incluyen", expr: "x ∈ (–3, 1)", note: "" },
+        ],
+        answer: "x ∈ (–3, 1)",
+      },
+      {
+        problem: "(2x + 1) / (x – 4) ≥ 1",
+        steps: [
+          { label: "Pasa el 1 al lado izquierdo", expr: "(2x+1)/(x–4) – 1 ≥ 0", note: "" },
+          { label: "Denominador común", expr: "[(2x+1) – (x–4)] / (x–4) ≥ 0", note: "" },
+          { label: "Simplifica numerador", expr: "(x + 5) / (x – 4) ≥ 0", note: "2x+1–x+4 = x+5" },
+          { label: "Valores críticos", expr: "Num=0: x=–5   |   Den=0: x=4 (excluido)", note: "" },
+          { label: "Tabla + ≥ incluye x=–5 pero NO x=4", expr: "(–∞,–5]: +✅  |  (–5,4): –❌  |  (4,+∞): +✅", note: "" },
+        ],
+        answer: "x ∈ (–∞, –5] ∪ (4, +∞)",
+      },
+      {
+        problem: "3 / (x + 2) > 1",
+        steps: [
+          { label: "Pasa el 1 al lado izquierdo", expr: "3/(x+2) – 1 > 0", note: "" },
+          { label: "Denominador común", expr: "[3 – (x+2)] / (x+2) > 0", note: "" },
+          { label: "Simplifica numerador", expr: "(1 – x) / (x + 2) > 0", note: "3–x–2 = 1–x" },
+          { label: "Valores críticos", expr: "Num=0: x=1   |   Den=0: x=–2 (excluido)", note: "" },
+          { label: "Tabla de signos (prueba x=0: 1/2 > 0 ✓)", expr: "(–∞,–2): (–)/(–)=–❌ espera... 1–x con x<–2 es positivo", note: "" },
+          { label: "Tabla corregida", expr: "(–∞,–2): (+)/(–)=–❌  |  (–2,1): (+)/(+)=+✅  |  (1,+∞): (–)/(+)=–❌", note: "" },
+        ],
+        answer: "x ∈ (–2, 1)",
+      },
+    ],
+  },
+  {
+    id: "absoluto", icon: "⚡",
+    title: "Sección IV: Valor Absoluto",
+    color: "#7de8a0",
+    theory: {
+      title: "Inecuaciones con valor absoluto",
+      content: "El valor absoluto |A| representa la distancia de A al cero. Las inecuaciones con valor absoluto se resuelven aplicando propiedades específicas que las convierten en inecuaciones dobles o uniones de intervalos.",
+      symbols: [
+        { sym: "|A| &lt; k", meaning: "–k &lt; A &lt; k  (intervalo acotado)" },
+        { sym: "|A| &gt; k", meaning: "A &lt; –k  o  A &gt; k  (unión)" },
+        { sym: "|A| ≤ k", meaning: "–k ≤ A ≤ k  (incluye extremos)" },
+        { sym: "|A| ≥ k", meaning: "A ≤ –k  o  A ≥ k  (incluye extremos)" },
+      ],
+      rule: "💡 TRUCO MENTAL: &lt; y ≤ dan un 'sándwich' (un solo intervalo). &gt; y ≥ dan dos rayos separados (unión de dos intervalos).",
+      tips: [
+        "Primero aísla el valor absoluto si hay términos fuera de él.",
+        "|A| &lt; k con k ≤ 0 no tiene solución.",
+        "|A| &gt; k con k &lt; 0 tiene solución todos los reales.",
+        "Verifica siempre sustituyendo un valor del intervalo encontrado.",
+      ],
+    },
+    examples: [
+      {
+        title: "Ejercicio 6: Valor absoluto ≤",
+        problem: "|2x – 3| ≤ 7",
+        steps: [
+          { label: "Signo ≤ → propiedad sándwich", expr: "–7 ≤ 2x – 3 ≤ 7", note: "–k ≤ A ≤ k" },
+          { label: "Suma 3 en todos los miembros", expr: "–4 ≤ 2x ≤ 10", note: "–7+3=–4 y 7+3=10" },
+          { label: "Divide entre 2", expr: "–2 ≤ x ≤ 5", note: "" },
+        ],
+        answer: "x ∈ [–2, 5]",
+      },
+      {
+        title: "Ejercicio 7: Valor absoluto >",
+        problem: "|3x + 1| > 4",
+        steps: [
+          { label: "Signo > → dos casos separados", expr: "3x+1 < –4   o   3x+1 > 4", note: "A &lt; –k  o  A &gt; k" },
+          { label: "Caso 1", expr: "3x < –5  →  x < –5/3", note: "" },
+          { label: "Caso 2", expr: "3x > 3  →  x > 1", note: "" },
+        ],
+        answer: "x ∈ (–∞, –5/3) ∪ (1, +∞)",
+      },
+    ],
+    practice: [
+      {
+        problem: "|x – 4| < 3",
+        steps: [
+          { label: "Signo &lt; → sándwich", expr: "–3 < x – 4 < 3", note: "–k &lt; A &lt; k" },
+          { label: "Suma 4 en todos los miembros", expr: "1 < x < 7", note: "–3+4=1 y 3+4=7" },
+        ],
+        answer: "x ∈ (1, 7)",
+      },
+      {
+        problem: "|2x + 1| ≥ 5",
+        steps: [
+          { label: "Signo ≥ → dos casos (unión)", expr: "2x+1 ≤ –5   o   2x+1 ≥ 5", note: "A ≤ –k  o  A ≥ k" },
+          { label: "Caso 1: 2x+1 ≤ –5", expr: "2x ≤ –6  →  x ≤ –3", note: "" },
+          { label: "Caso 2: 2x+1 ≥ 5", expr: "2x ≥ 4  →  x ≥ 2", note: "" },
+          { label: "Une los dos casos (incluye extremos ≥)", expr: "x ∈ (–∞, –3] ∪ [2, +∞)", note: "" },
+        ],
+        answer: "x ∈ (–∞, –3] ∪ [2, +∞)",
+      },
+      {
+        problem: "|x| > 6",
+        steps: [
+          { label: "Signo &gt; → dos casos directos", expr: "x < –6   o   x > 6", note: "" },
+          { label: "Extremos excluidos (signo estricto)", expr: "x ∈ (–∞, –6) ∪ (6, +∞)", note: "" },
+        ],
+        answer: "x ∈ (–∞, –6) ∪ (6, +∞)",
+      },
+      {
+        problem: "|3x – 2| ≤ 10",
+        steps: [
+          { label: "Signo ≤ → sándwich", expr: "–10 ≤ 3x – 2 ≤ 10", note: "" },
+          { label: "Suma 2 en todos los miembros", expr: "–8 ≤ 3x ≤ 12", note: "–10+2=–8 y 10+2=12" },
+          { label: "Divide entre 3", expr: "–8/3 ≤ x ≤ 4", note: "12÷3=4 y –8÷3=–8/3" },
+        ],
+        answer: "x ∈ [–8/3, 4]",
+      },
+    ],
+  },
+  {
+    id: "aplicacion", icon: "🌍",
+    title: "Sección V: Problemas de Aplicación",
+    color: "#fde68a",
+    theory: {
+      title: "Cómo resolver problemas de contexto",
+      content: "Los problemas reales requieren traducir una situación al lenguaje matemático. El resultado siempre debe interpretarse en el contexto: no toda solución matemática tiene sentido en la realidad.",
+      symbols: [],
+      rule: "📝 PASOS: 1) Lee y define la variable → 2) Plantea la inecuación → 3) Resuelve matemáticamente → 4) Interpreta el resultado en el contexto real.",
+      tips: [
+        "Si x representa cantidad de artículos, x debe ser un entero positivo.",
+        "Verifica el resultado: sustitúyelo en la condición original.",
+        "El contexto puede limitar el dominio (ej: horas del día: 0 ≤ h ≤ 24).",
+        "Escribe la conclusión en palabras, no solo en símbolos matemáticos.",
+      ],
+    },
+    examples: [
+      {
+        title: "Ejercicio 8: Ganancia empresarial",
+        problem: "G(x) = –x² + 10x – 16 > 0  (x = decenas de artículos)",
+        steps: [
+          { label: "Multiplica por –1 (invierte signo)", expr: "x² – 10x + 16 < 0", note: "Coeficiente negativo → invertir" },
+          { label: "Factoriza", expr: "(x – 2)(x – 8) = 0  →  x=2, x=8", note: "" },
+          { label: "Intervalo negativo: (2, 8) → en decenas: (20, 80)", expr: "Entre 20 y 80 artículos", note: "" },
+        ],
+        answer: "La empresa obtiene ganancias produciendo entre 20 y 80 artículos (exclusive).",
+      },
+      {
+        title: "Ejercicio 9: Temperatura",
+        problem: "T(h) = –h² + 12h – 11 > 16",
+        steps: [
+          { label: "Resta 16 en ambos lados", expr: "–h² + 12h – 27 > 0", note: "" },
+          { label: "Multiplica por –1 (invierte signo)", expr: "h² – 12h + 27 < 0", note: "" },
+          { label: "Factoriza", expr: "(h–3)(h–9) = 0  →  h=3, h=9", note: "" },
+          { label: "Interpreta en horas desde las 6 a.m.", expr: "6am + 3h = 9am  |  6am + 9h = 3pm", note: "" },
+        ],
+        answer: "La temperatura supera 16°C entre las 9:00 a.m. y las 3:00 p.m.",
+      },
+      {
+        title: "Ejercicio 10: Presupuesto",
+        problem: "x cuadernos ($8 c/u) y 2x lápices ($2 c/u). Presupuesto ≤ $120",
+        steps: [
+          { label: "Plantea la inecuación", expr: "8x + 2(2x) ≤ 120", note: "" },
+          { label: "Simplifica", expr: "8x + 4x ≤ 120  →  12x ≤ 120", note: "" },
+          { label: "Divide entre 12", expr: "x ≤ 10", note: "" },
+        ],
+        answer: "Puede comprar máximo 10 cuadernos (y 20 lápices) con $120.",
+      },
+    ],
+    practice: [
+      {
+        problem: "Rectángulo: base = 2x, altura = x+3. El área debe ser mayor a 20. ¿Valores de x?",
+        steps: [
+          { label: "Área = base × altura", expr: "2x(x + 3) > 20", note: "" },
+          { label: "Expande", expr: "2x² + 6x > 20", note: "" },
+          { label: "Pasa todo al mismo lado y divide entre 2", expr: "x² + 3x – 10 > 0", note: "" },
+          { label: "Factoriza", expr: "(x + 5)(x – 2) = 0  →  x = –5 y x = 2", note: "" },
+          { label: "Parábola ↑ → positiva fuera. Contexto: x &gt; 0", expr: "x > 2  (descartamos x &lt; 0 por contexto)", note: "" },
+        ],
+        answer: "x > 2  (base > 4, altura > 5, área > 20 ✓)",
+      },
+      {
+        problem: "Un taxi cobra $3 fijo + $1.50 por km. ¿Cuántos km puedes recorrer con $15?",
+        steps: [
+          { label: "Define x = kilómetros recorridos", expr: "Costo total = 3 + 1.5x", note: "" },
+          { label: "Plantea la inecuación", expr: "3 + 1.5x ≤ 15", note: "No gastar más de $15" },
+          { label: "Resta 3 a ambos lados", expr: "1.5x ≤ 12", note: "" },
+          { label: "Divide entre 1.5", expr: "x ≤ 8", note: "12 ÷ 1.5 = 8" },
+        ],
+        answer: "Puedes recorrer como máximo 8 km con $15.",
+      },
+    ],
+  },
+];
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+let currentSection = 0;
+let currentTab = 'teoria';
+const revealedMap = {};
+
+// ─────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────
+function hex2rgba(hex, a) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+function buildSteps(steps, color) {
+  return steps.map((s, i) => `
+    <div class="step">
+      <div class="step-num" style="background:${color}">${i+1}</div>
+      <div class="step-body">
+        ${s.label ? `<div class="step-label">${s.label}</div>` : ''}
+        <div class="step-expr">${s.expr}</div>
+        ${s.note ? `<div class="step-note">↳ ${s.note}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function buildSignTable(t) {
+  if (!t) return '';
+  const heads = t.headers.map(h => `<th>${h}</th>`).join('');
+  const rows = t.rows.map(row => `<tr>${row.map(c => {
+    const col = c === '✅' ? 'var(--green)' : c === '❌' ? 'var(--red)' : 'var(--text)';
+    return `<td style="color:${col}">${c}</td>`;
+  }).join('')}</tr>`).join('');
+  return `<div class="sign-table-wrap">
+    <table class="sign-table">
+      <thead><tr>${heads}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+// ─────────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────────
+function renderSecNav() {
+  const nav = document.getElementById('secNav');
+  nav.innerHTML = sections.map((s, i) => `
+    <button class="sec-btn ${i === currentSection ? 'active' : ''}"
+      style="${i === currentSection ? `border-color:${s.color};color:${s.color};background:${hex2rgba(s.color,.1)}` : ''}"
+      onclick="switchSection(${i})">
+      ${s.icon} ${s.title.split(':')[0]}
+    </button>
+  `).join('');
+}
+
+function renderSecHeader() {
+  const sec = sections[currentSection];
+  const hdr = document.getElementById('secHeader');
+  hdr.style.background = hex2rgba(sec.color, .1);
+  hdr.style.border = `2px solid ${hex2rgba(sec.color, .3)}`;
+  document.getElementById('secTitle').style.color = sec.color;
+  document.getElementById('secTitle').textContent = sec.icon + ' ' + sec.title;
+}
+
+function renderTabBar() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const sec = sections[currentSection];
+    const isActive = btn.dataset.tab === currentTab;
+    btn.classList.toggle('active', isActive);
+    btn.style.borderColor = isActive ? sec.color : 'var(--border)';
+    btn.style.background = isActive ? hex2rgba(sec.color, .15) : 'transparent';
+    btn.style.color = isActive ? sec.color : 'var(--muted)';
+  });
+}
+
+function renderTeoria() {
+  const sec = sections[currentSection];
+  const t = sec.theory;
+  let html = `
+    <div class="card">
+      <h3 style="color:${sec.color}">${t.title}</h3>
+      <p>${t.content}</p>
+    </div>`;
+
+  if (t.symbols.length) {
+    html += `<div class="card">
+      <h4 style="color:var(--accent1)">🔣 Símbolos y propiedades clave</h4>
+      <div class="sym-grid">
+        ${t.symbols.map(s => `
+          <div class="sym-row">
+            <span class="sym-key" style="color:${sec.color}">${s.sym}</span>
+            <span class="sym-val">${s.meaning}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  html += `<div class="rule-box"><p>${t.rule}</p></div>`;
+
+  html += `<div class="card">
+    <h4 style="color:var(--green)">💡 Tips para no equivocarte</h4>
+    <div class="tips-grid">
+      ${t.tips.map((tip, i) => `
+        <div class="tip-row">
+          <span class="tip-num">${i+1}.</span>
+          <span class="tip-text">${tip}</span>
+        </div>`).join('')}
+    </div>
+  </div>`;
+
+  document.getElementById('panel-teoria').innerHTML = html;
+}
+
+function renderEjemplos() {
+  const sec = sections[currentSection];
+  let html = sec.examples.map(ex => `
+    <div class="card">
+      <h3 style="color:${sec.color}">${ex.title}</h3>
+      <div class="problem-box" style="border-color:${sec.color}">${ex.problem}</div>
+      <h4 style="color:var(--accent1)">📋 Solución paso a paso:</h4>
+      <div class="steps">${buildSteps(ex.steps, sec.color)}</div>
+      ${buildSignTable(ex.signTable)}
+      <div class="answer-box" style="margin-top:14px">
+        <span class="lbl">✅ Respuesta: </span>
+        <span class="val">${ex.answer}</span>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('panel-ejemplos').innerHTML = html;
+}
+
+function renderPractica() {
+  const sec = sections[currentSection];
+  let html = `
+    <div class="hint-strip">
+      <p>🏋️ Intenta resolver cada ejercicio antes de revelar el procedimiento. Ver el proceso completo te ayuda a identificar dónde te equivocaste.</p>
+    </div>`;
+
+  html += sec.practice.map((p, i) => {
+    const key = `${sec.id}-${i}`;
+    const open = revealedMap[key] || false;
+    return `
+      <div class="prac-card ${open ? 'open' : ''}" id="pcard-${key}" style="${open ? `border-color:${hex2rgba(sec.color,.4)}` : ''}">
+        <div class="prac-top">
+          <div>
+            <div class="prac-num" style="color:${sec.color}">Ejercicio ${i+1}.</div>
+            <div class="prac-problem">${p.problem}</div>
+          </div>
+          <button class="reveal-btn" style="color:${sec.color};${open ? `background:${hex2rgba(sec.color,.2)}` : ''}"
+            onclick="toggleReveal('${key}','${sec.id}')">
+            ${open ? '🙈 Ocultar' : '👁 Ver procedimiento'}
+          </button>
+        </div>
+        ${open ? `
+          <div class="prac-body">
+            <div class="lbl">📋 Procedimiento paso a paso:</div>
+            <div class="steps">${buildSteps(p.steps, sec.color)}</div>
+            <div class="answer-box">
+              <span class="lbl">✅ Respuesta final: </span>
+              <span class="val">${p.answer}</span>
+            </div>
+          </div>` : ''}
+      </div>`;
+  }).join('');
+
+  html += `
+    <div class="card" style="margin-top:24px">
+      <h4 style="color:var(--accent3)">⚡ Regla clave de esta sección</h4>
+      <p style="font-size:13px;margin-top:8px">${sec.theory.rule}</p>
+    </div>`;
+
+  document.getElementById('panel-practica').innerHTML = html;
+}
+
+function renderAll() {
+  renderSecNav();
+  renderSecHeader();
+  renderTabBar();
+  renderTeoria();
+  renderEjemplos();
+  renderPractica();
+  showPanel(currentTab);
+}
+
+function showPanel(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+// ─────────────────────────────────────────────
+// ACTIONS
+// ─────────────────────────────────────────────
+function switchSection(i) {
+  currentSection = i;
+  currentTab = 'teoria';
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchTab(tab, btn) {
+  currentTab = tab;
+  renderTabBar();
+  showPanel(tab);
+}
+
+function toggleReveal(key, secId) {
+  revealedMap[key] = !revealedMap[key];
+  renderPractica();
+  showPanel('practica');
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+renderAll();
+</script>
+</body>
+</html>
